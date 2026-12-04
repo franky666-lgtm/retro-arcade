@@ -4,6 +4,10 @@ const path = require('path');
 const app = express();
 const PORT = Number(process.env.PORT) || 8080;
 
+// Kein Query-Parsing: der Server braucht req.query nicht (?os= liest das Frontend).
+// Damit läuft qs (von express gepinnt, offene Advisories) nie auf Anfragedaten.
+app.set('query parser', false);
+
 // WASM MIME-Type
 express.static.mime.define({ 'application/wasm': ['wasm'] });
 
