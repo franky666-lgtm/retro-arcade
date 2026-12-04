@@ -2,13 +2,16 @@ const express = require('express');
 const path = require('path');
 
 const app = express();
-const PORT = 8080;
+const PORT = Number(process.env.PORT) || 8080;
 
 // WASM MIME-Type
 express.static.mime.define({ 'application/wasm': ['wasm'] });
 
 // Statische Dateien
+// extensions: ['html'] — index.html verlinkt "emulator?os=…" ohne Endung (wie GitHub Pages);
+// ohne diese Option antwortet Express lokal mit 404.
 app.use(express.static(path.join(__dirname, 'public'), {
+    extensions: ['html'],
     setHeaders: (res, filePath) => {
         if (filePath.endsWith('.wasm')) {
             res.set('Content-Type', 'application/wasm');
@@ -19,7 +22,11 @@ app.use(express.static(path.join(__dirname, 'public'), {
     }
 }));
 
-app.listen(PORT, () => {
-    console.log(`\n  🕹️  Retro OS Arcade läuft!`);
-    console.log(`  → http://localhost:${PORT}\n`);
-});
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`\n  🕹️  Retro OS Arcade läuft!`);
+        console.log(`  → http://localhost:${PORT}\n`);
+    });
+}
+
+module.exports = app;

@@ -1,8 +1,10 @@
-# retro-arcade — Stand (27.11.2026)
+# retro-arcade — Stand (04.12.2026)
 
 - Express-Server (`server.js`, Port 8080) liefert `public/` mit vorgebautem v86-Emulator (Retro OS Arcade).
 - Letzte bewusste Arbeit: Mai 2026 (Emulator-Links ohne .html). Letzter Commit 01.07.2026 = automatischer WIP-Stand.
 - Freitags-Sichtung W45: keine offenen Plan-Sprints, kein autonomer Rest. Dienst lief zum Zeitpunkt nicht (:8080 down).
 - Freitags-Sichtung W46 (13.11.2026): unverändert, kein offener Plan-Sprint, kein autonomer Rest. :8080 antwortete nicht (Dienst nicht gestartet).
 - Freitags-Sichtung W48 (27.11.2026): unverändert, kein offener Plan-Sprint, kein autonomer Rest. :8080 antwortete nicht (Dienst nicht gestartet).
-- Offen: Entscheidung von Franky, ob das Projekt weiterverfolgt oder ruhend gestellt wird (siehe `woche-2026-W48-retro-arcade.json`).
+- Freitags-Sichtung W49 (04.12.2026): Bug gefunden und behoben — `index.html` verlinkt `emulator?os=…` ohne `.html` (für GitHub Pages), der lokale Express-Server antwortete darauf mit 404, d. h. lokal startete kein einziges System. Fix: `express.static(..., { extensions: ['html'] })`. Dazu `PORT` per Umgebung, `server.js` exportiert `app`, Rauchtest `npm test` (node:test, prüft jeden Emulator-Link aus `index.html`) und CI-Workflow `.github/workflows/test.yml`.
+- Hinweis: Im Hauptcheckout fehlt `public/v86/` (gitignored, wird von `start.sh` → `scripts/download-assets.sh` aus dem Netz geladen). Ohne diese Assets lädt die Emulator-Seite, startet aber kein System.
+- Offen: Entscheidung von Franky, ob das Projekt weiterverfolgt oder ruhend gestellt wird (siehe `woche-2026-W49-retro-arcade.json`).
